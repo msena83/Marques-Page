@@ -1,24 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALIANÇA MARQUES [MS19] • Reino 450 | Plague: Last Asylum</title>
-    <meta name="description" content="QG Oficial da Aliança MARQUES [MS19] no Reino 450 de Plague: Last Asylum. Entre no nosso grupo do WhatsApp para coordenar rallies, defesas de colmeia e evolução.">
-    <meta name="theme-color" content="#060807">
+    <meta name="description"
+        content="QG Oficial da Aliança MARQUES [MS19] no Reino 450 de Plague: Last Asylum. Entre no nosso grupo do WhatsApp para coordenar rallies, defesas de colmeia e evolução.">
+    <meta name="theme-color" content="#050a14">
 
     <!-- Open Graph / Compartilhamento (WhatsApp, Discord, etc.) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="ALIANÇA MARQUES [MS19] • Reino 450">
-    <meta property="og:description" content="Entre no QG oficial da Aliança MARQUES [MS19] no WhatsApp para coordenar ataques, defesas de colmeia e eventos no Reino 450 de Plague: Last Asylum.">
+    <meta property="og:title" content="ALIANÇA MARQUES [MS19] • Reino 450 | Plague: Last Asylum">
+    <meta property="og:description"
+        content="Entre no QG oficial da Aliança MARQUES [MS19] no WhatsApp para coordenar ataques, defesas de colmeia e eventos no Reino 450.">
+    <meta property="og:image" content="./assets/emblema-marques.jpg">
 
-    <!-- Favicon Tático SVG -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060807'/%3E%3Cpath d='M32 10L50 18V33C50 45 42 52 32 56C22 52 14 45 14 33V18L32 10Z' fill='%23101613' stroke='%2322c55e' stroke-width='3'/%3E%3Ccircle cx='32' cy='31' r='5' fill='%234ade80'/%3E%3C/svg%3E">
+    <!-- Favicon Oficial (Emblema da Aliança) -->
+    <link rel="icon" type="image/png" href="./assets/favicon-marques.png">
 
-    <!-- Google Fonts: Chakra Petch & Rajdhani (Tático/Militar) + Inter -->
+    <!-- Google Fonts: Cinzel (Épico/Gótico) + Rajdhani (Tático/HUD) + Inter (Leitura) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -29,41 +35,61 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        tactical: ['Chakra Petch', 'sans-serif'],
+                        epic: ['Cinzel', 'serif'],
                         hud: ['Rajdhani', 'sans-serif'],
                     },
                     colors: {
-                        bunker: {
-                            950: '#060807',
-                            900: '#0b0f0d',
-                            850: '#101613',
-                            800: '#161f1b',
-                            750: '#1c2822',
+                        night: {
+                            950: '#050a14',
+                            900: '#081120',
+                            850: '#0c182c',
+                            800: '#11213a',
+                            750: '#182c4b',
                         },
-                        toxic: {
-                            300: '#86efac',
+                        gold: {
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        moon: {
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        },
+                        whats: {
                             400: '#4ade80',
                             500: '#22c55e',
                             600: '#16a34a',
-                        },
-                        hazard: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
                         }
                     },
                     animation: {
-                        'radar-spin': 'spin 12s linear infinite',
-                        'pulse-glow': 'pulseGlow 2.6s ease-in-out infinite',
-                        'blip': 'radarBlip 3.5s ease-in-out infinite',
+                        'orbit-slow': 'spin 28s linear infinite',
+                        'orbit-reverse': 'spinReverse 36s linear infinite',
+                        'pulse-whats': 'pulseWhats 2.6s ease-in-out infinite',
+                        'float-slow': 'floatSlow 6s ease-in-out infinite',
+                        'ember': 'emberRise 7s ease-in-out infinite',
                     },
                     keyframes: {
-                        pulseGlow: {
-                            '0%, 100%': { boxShadow: '0 0 20px rgba(34, 197, 94, 0.4), 0 0 0 0 rgba(34, 197, 94, 0.45)' },
-                            '50%': { boxShadow: '0 0 36px rgba(34, 197, 94, 0.78), 0 0 0 10px rgba(34, 197, 94, 0)' },
+                        spinReverse: {
+                            to: { transform: 'rotate(-360deg)' },
                         },
-                        radarBlip: {
-                            '0%, 100%': { opacity: '0.15', transform: 'scale(0.85)' },
-                            '40%': { opacity: '0.95', transform: 'scale(1.25)' },
+                        pulseWhats: {
+                            '0%, 100%': { boxShadow: '0 0 22px rgba(34, 197, 94, 0.38), 0 0 0 0 rgba(34, 197, 94, 0.45)' },
+                            '50%': { boxShadow: '0 0 38px rgba(34, 197, 94, 0.72), 0 0 0 10px rgba(34, 197, 94, 0)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        emberRise: {
+                            '0%': { opacity: '0', transform: 'translateY(12px) scale(0.8)' },
+                            '30%': { opacity: '0.85' },
+                            '75%': { opacity: '0.45' },
+                            '100%': { opacity: '0', transform: 'translateY(-48px) scale(1.15)' },
                         }
                     }
                 }
@@ -72,104 +98,109 @@
     </script>
 
     <style>
-        /* Grade tática sutil */
-        .tactical-grid {
+        /* Grade noturna steampunk sutil */
+        .asylum-grid {
             background-image:
-                linear-gradient(to right, rgba(34, 197, 94, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(34, 197, 94, 0.05) 1px, transparent 1px);
-            background-size: 36px 36px;
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+            background-size: 40px 40px;
         }
 
-        /* Scanlines extremamente sutis estilo monitor de bunker */
-        .scanlines {
-            background-image: repeating-linear-gradient(
-                to bottom,
-                rgba(255, 255, 255, 0) 0px,
-                rgba(255, 255, 255, 0) 3px,
-                rgba(0, 0, 0, 0.16) 4px
-            );
+        /* Faixa diagonal dourada de alerta */
+        .gold-stripe {
+            background: repeating-linear-gradient(-45deg,
+                    rgba(245, 158, 11, 0.16),
+                    rgba(245, 158, 11, 0.16) 10px,
+                    rgba(5, 10, 20, 0.92) 10px,
+                    rgba(5, 10, 20, 0.92) 20px);
         }
 
-        /* Faixa de alerta diagonal estilo Biohazard */
-        .hazard-stripe {
-            background: repeating-linear-gradient(
-                -45deg,
-                rgba(245, 158, 11, 0.14),
-                rgba(245, 158, 11, 0.14) 10px,
-                rgba(6, 8, 7, 0.88) 10px,
-                rgba(6, 8, 7, 0.88) 20px
-            );
-        }
-
-        /* Cantos chanfrados estilo HUD militar */
-        .hud-corner {
+        /* Moldura com cantos metálicos dourados */
+        .gilded-frame {
             position: relative;
         }
-        .hud-corner::before,
-        .hud-corner::after {
+
+        .gilded-frame::before,
+        .gilded-frame::after {
             content: '';
             position: absolute;
-            width: 14px;
-            height: 14px;
-            border-color: rgba(34, 197, 94, 0.7);
+            width: 16px;
+            height: 16px;
+            border-color: rgba(251, 191, 36, 0.65);
             pointer-events: none;
             transition: border-color 0.25s ease, width 0.25s ease, height 0.25s ease;
         }
-        .hud-corner::before {
+
+        .gilded-frame::before {
             top: -1px;
             left: -1px;
             border-top-width: 2px;
             border-left-width: 2px;
-            border-top-left-radius: 4px;
+            border-top-left-radius: 6px;
         }
-        .hud-corner::after {
+
+        .gilded-frame::after {
             bottom: -1px;
             right: -1px;
             border-bottom-width: 2px;
             border-right-width: 2px;
-            border-bottom-right-radius: 4px;
-        }
-        .hud-corner:hover::before,
-        .hud-corner:hover::after {
-            width: 20px;
-            height: 20px;
-            border-color: #4ade80;
-        }
-        .hud-corner-hazard::before,
-        .hud-corner-hazard::after {
-            border-color: rgba(245, 158, 11, 0.7);
-        }
-        .hud-corner-hazard:hover::before,
-        .hud-corner-hazard:hover::after {
-            border-color: #fbbf24;
+            border-bottom-right-radius: 6px;
         }
 
-        /* Brilho deslizante no CTA principal */
+        .gilded-frame:hover::before,
+        .gilded-frame:hover::after {
+            width: 24px;
+            height: 24px;
+            border-color: #fde047;
+        }
+
+        .gilded-frame-moon::before,
+        .gilded-frame-moon::after {
+            border-color: rgba(56, 189, 248, 0.65);
+        }
+
+        .gilded-frame-moon:hover::before,
+        .gilded-frame-moon:hover::after {
+            border-color: #7dd3fc;
+        }
+
+        /* Texto metálico dourado estilo brasão */
+        .text-gold-metallic {
+            background: linear-gradient(180deg, #fffbeb 0%, #fde047 36%, #f59e0b 72%, #b45309 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Brilho deslizante no botão principal */
         .cta-shine {
             position: relative;
             overflow: hidden;
         }
+
         .cta-shine::after {
             content: '';
             position: absolute;
             top: 0;
             left: -120%;
-            width: 60%;
+            width: 58%;
             height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
             transform: skewX(-22deg);
             transition: left 0.65s ease;
         }
+
         .cta-shine:hover::after {
             left: 150%;
         }
 
-        /* Animação de entrada suave ao rolar */
+        /* Reveal suave ao rolar */
         .reveal {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         .reveal.is-visible {
             opacity: 1;
             transform: translateY(0);
@@ -181,100 +212,99 @@
                 transform: none;
                 transition: none;
             }
-            .animate-radar-spin,
-            .animate-pulse-glow,
-            .animate-pulse,
-            .animate-blip {
+
+            .animate-orbit-slow,
+            .animate-orbit-reverse,
+            .animate-pulse-whats,
+            .animate-float-slow,
+            .animate-ember,
+            .animate-pulse {
                 animation: none !important;
             }
         }
     </style>
 </head>
-<body class="bg-bunker-950 text-zinc-200 font-sans antialiased selection:bg-toxic-500 selection:text-bunker-950 overflow-x-clip relative min-h-screen flex flex-col">
 
-    <!-- Camada de Fundo Atmosférica (Grade Tática + Radar + Glow Biohazard) -->
-    <div class="fixed inset-0 z-0 pointer-events-none tactical-grid" aria-hidden="true">
-        <div class="absolute inset-0 scanlines opacity-40"></div>
-        <!-- Glow Esmeralda Biohazard Superior -->
-        <div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[680px] h-[380px] bg-toxic-500/15 rounded-full blur-[135px]"></div>
-        <!-- Glow Âmbar Alerta Inferior -->
-        <div class="absolute bottom-0 right-0 w-[440px] h-[440px] bg-hazard-500/10 rounded-full blur-[150px]"></div>
-        <!-- Glow Esmeralda Lateral Esquerdo -->
-        <div class="absolute top-1/2 -left-32 w-[320px] h-[320px] bg-toxic-600/10 rounded-full blur-[130px]"></div>
+<body
+    class="bg-night-950 text-slate-200 font-sans antialiased selection:bg-gold-500 selection:text-night-950 overflow-x-clip relative min-h-screen flex flex-col">
 
-        <!-- Radar Central -->
-        <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] sm:w-[760px] sm:h-[760px] rounded-full border border-toxic-500/10 flex items-center justify-center opacity-55">
-            <div class="w-[72%] h-[72%] rounded-full border border-dashed border-toxic-500/15 flex items-center justify-center">
-                <div class="w-[52%] h-[52%] rounded-full border border-toxic-500/10"></div>
-            </div>
-            <!-- Eixos da Mira -->
-            <div class="absolute inset-y-0 left-1/2 w-px bg-gradient-to-b from-transparent via-toxic-500/15 to-transparent"></div>
-            <div class="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-toxic-500/15 to-transparent"></div>
-            <!-- Feixe Giratório do Radar -->
-            <div class="absolute w-1/2 h-0.5 bg-gradient-to-r from-toxic-400/45 to-transparent origin-left left-1/2 animate-radar-spin"></div>
-            <!-- Pontos de Detecção (Blips) -->
-            <span class="absolute top-[24%] left-[64%] w-2 h-2 rounded-full bg-toxic-400 shadow-[0_0_10px_#4ade80] animate-blip"></span>
-            <span class="absolute top-[68%] left-[32%] w-1.5 h-1.5 rounded-full bg-hazard-400 shadow-[0_0_10px_#fbbf24] animate-blip" style="animation-delay: 1.4s;"></span>
-        </div>
+    <!-- Camada de Fundo Atmosférica (Noite Lunar + Brilho de Lanterna + Grade Sutil) -->
+    <div class="fixed inset-0 z-0 pointer-events-none asylum-grid" aria-hidden="true">
+        <!-- Arte de fundo super suave em névoa noturna -->
+        <div class="absolute inset-0 opacity-[0.09] bg-cover bg-center scale-105 blur-md"
+            style="background-image: url('./assets/herois-marques.jpg');"></div>
+        <!-- Vinheta escura para máxima legibilidade -->
+        <div class="absolute inset-0 bg-gradient-to-b from-night-950/85 via-night-950/90 to-night-950"></div>
+        <!-- Glow Lunar Azul Superior -->
+        <div class="absolute -top-40 left-1/3 w-[620px] h-[400px] bg-moon-500/15 rounded-full blur-[150px]"></div>
+        <!-- Glow Lanterna Dourada Direita -->
+        <div class="absolute top-32 right-[8%] w-[440px] h-[440px] bg-gold-500/15 rounded-full blur-[145px]"></div>
+        <!-- Glow Esmeralda/Dourado Inferior -->
+        <div class="absolute bottom-0 left-[10%] w-[420px] h-[360px] bg-gold-600/10 rounded-full blur-[150px]"></div>
     </div>
 
-    <!-- Faixa Superior de Alerta Biohazard -->
-    <div class="relative z-20 hazard-stripe border-b border-hazard-500/30 py-1.5 px-4 text-center">
-        <p class="font-hud font-bold text-[11px] sm:text-xs uppercase tracking-[0.2em] text-hazard-400 flex items-center justify-center gap-2">
-            <svg class="w-3.5 h-3.5 text-hazard-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <circle cx="12" cy="12" r="2.5"></circle>
-                <path d="M12 2a7 7 0 0 1 6.06 10.5M12 2a7 7 0 0 0-6.06 10.5M3.34 17a7 7 0 0 0 12.12 0M20.66 17a7 7 0 0 1-12.12 0"></path>
-            </svg>
-            <span>PROTOCOLO DE CONTENÇÃO ATIVO • FREQUÊNCIA SEGURA DA ALIANÇA</span>
+    <!-- Faixa Superior de Alerta da Aliança -->
+    <div class="relative z-20 gold-stripe border-b border-gold-500/30 py-1.5 px-4 text-center">
+        <p
+            class="font-hud font-bold text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-300 flex items-center justify-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
+            <span>REINO 450 • PLAGUE: LAST ASYLUM • FREQUÊNCIA OFICIAL DA ALIANÇA [MS19]</span>
         </p>
     </div>
 
-    <!-- Header / Barra Tática -->
-    <header class="sticky top-0 z-30 border-b border-zinc-800/90 bg-bunker-950/85 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <!-- Brasão / Identidade -->
-            <a href="#topo" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-toxic-500 rounded-lg">
-                <div class="w-10 h-10 rounded-lg bg-bunker-800 border border-toxic-500/50 group-hover:border-toxic-400 flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.2)] transition-all">
-                    <svg class="w-6 h-6 text-toxic-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        <path d="M12 8v4"></path>
-                        <path d="M12 16h.01"></path>
-                    </svg>
+    <!-- Header / Barra Superior com Emblema Oficial -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-night-950/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+            <!-- Emblema Circular + Nome -->
+            <a href="#topo"
+                class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-xl">
+                <div
+                    class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden p-[2px] bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 shadow-[0_0_18px_rgba(245,158,11,0.35)] group-hover:shadow-[0_0_24px_rgba(251,191,36,0.6)] transition-shadow shrink-0">
+                    <img src="./assets/emblema-marques.jpg" alt="Emblema Oficial da Aliança MARQUES"
+                        class="w-full h-full rounded-full object-cover scale-[1.02] bg-night-950">
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="px-1.5 py-0.5 text-xs font-hud font-bold bg-toxic-500/20 text-toxic-400 border border-toxic-500/40 rounded">[MS19]</span>
-                        <span class="font-tactical font-bold text-lg sm:text-xl text-white tracking-wider uppercase">MARQUES</span>
+                        <span
+                            class="px-1.5 py-0.5 text-xs font-hud font-bold bg-gold-500/15 text-gold-300 border border-gold-500/40 rounded">[MS19]</span>
+                        <span
+                            class="font-epic font-extrabold text-base sm:text-lg text-white tracking-wider uppercase">MARQUES</span>
                     </div>
-                    <p class="text-[11px] font-hud uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-toxic-500 animate-pulse"></span>
+                    <p class="text-[11px] font-hud uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-whats-400 animate-pulse"></span>
                         <span>Reino 450 • Plague: Last Asylum</span>
                     </p>
                 </div>
             </a>
 
-            <!-- Navegação + Telemetria + CTA Rápido -->
+            <!-- Navegação + Setor + CTA Rápido -->
             <nav class="flex items-center gap-2 sm:gap-4" aria-label="Navegação principal">
-                <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-bunker-900 border border-zinc-800 text-xs font-hud uppercase tracking-wider text-zinc-300">
-                    <svg class="w-4 h-4 text-hazard-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <div
+                    class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-night-900/90 border border-slate-800 text-xs font-hud uppercase tracking-wider text-slate-300">
+                    <svg class="w-3.5 h-3.5 text-moon-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" aria-hidden="true">
                         <circle cx="12" cy="12" r="10"></circle>
                         <line x1="22" y1="12" x2="18" y2="12"></line>
                         <line x1="6" y1="12" x2="2" y2="12"></line>
                         <line x1="12" y1="6" x2="12" y2="2"></line>
                         <line x1="12" y1="22" x2="12" y2="18"></line>
                     </svg>
-                    <span>SETOR: <strong class="text-white">R-450</strong></span>
+                    <span>SETOR: <strong class="text-gold-300">R-450</strong></span>
                 </div>
 
-                <a href="#diretrizes" class="text-xs sm:text-sm font-hud font-bold uppercase tracking-wider text-zinc-300 hover:text-toxic-400 transition-colors px-2 py-1 rounded">
+                <a href="#diretrizes"
+                    class="text-xs sm:text-sm font-hud font-bold uppercase tracking-wider text-slate-300 hover:text-gold-300 transition-colors px-2 py-1 rounded">
                     Diretrizes
                 </a>
-                <a href="#protocolo" class="hidden sm:inline-block text-xs sm:text-sm font-hud font-bold uppercase tracking-wider text-zinc-300 hover:text-toxic-400 transition-colors px-2 py-1 rounded">
+                <a href="#emblema"
+                    class="hidden sm:inline-block text-xs sm:text-sm font-hud font-bold uppercase tracking-wider text-slate-300 hover:text-gold-300 transition-colors px-2 py-1 rounded">
                     Como Entrar
                 </a>
-                <a href="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-toxic-500/15 hover:bg-toxic-500 text-toxic-400 hover:text-bunker-950 border border-toxic-500/40 font-hud font-bold text-xs uppercase tracking-wider transition-all">
+                <a href="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" target="_blank" rel="noopener noreferrer"
+                    class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-whats-500/15 hover:bg-whats-500 text-whats-400 hover:text-night-950 border border-whats-500/40 font-hud font-bold text-xs uppercase tracking-wider transition-all">
                     <span>Entrar no QG</span>
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        aria-hidden="true">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -286,103 +316,179 @@
     <!-- Conteúdo Principal -->
     <main id="topo" class="relative z-10 flex-grow">
 
-        <!-- HERO SECTION (Destaque Principal) -->
-        <section class="pt-12 pb-14 sm:pt-20 sm:pb-20 px-4 sm:px-6">
-            <div class="max-w-4xl mx-auto text-center">
+        <!-- HERO SECTION: Apresentação + Arte Oficial do Jogo -->
+        <section class="pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-                <!-- Badge Superior -->
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-bunker-850/90 border border-hazard-500/40 shadow-[0_0_24px_rgba(245,158,11,0.14)] mb-6">
-                    <svg class="w-4 h-4 text-hazard-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="2.5"></circle>
-                        <path d="M12 2a7 7 0 0 1 6.06 10.5M12 2a7 7 0 0 0-6.06 10.5M3.34 17a7 7 0 0 0 12.12 0M20.66 17a7 7 0 0 1-12.12 0"></path>
-                    </svg>
-                    <span class="font-hud font-bold text-xs sm:text-sm uppercase tracking-[0.18em] text-hazard-400">
-                        REINO 450 • PLAGUE: LAST ASYLUM
-                    </span>
-                </div>
+                <!-- Coluna Esquerda: Identidade, Descrição, CTAs e Telemetria -->
+                <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
 
-                <!-- Título Principal -->
-                <h1 class="font-tactical font-bold text-4xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wider leading-[1.05] mb-4 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-                    ALIANÇA <span class="text-transparent bg-clip-text bg-gradient-to-r from-toxic-400 via-emerald-300 to-toxic-500">MARQUES</span>
-                </h1>
+                    <!-- Badge do Reino -->
+                    <div
+                        class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-night-900/90 border border-gold-500/40 shadow-[0_0_24px_rgba(245,158,11,0.14)] mb-6">
+                        <svg class="w-4 h-4 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"></path>
+                        </svg>
+                        <span class="font-hud font-bold text-xs sm:text-sm uppercase tracking-[0.18em] text-gold-300">
+                            REINO 450 • PLAGUE: LAST ASYLUM
+                        </span>
+                    </div>
 
-                <!-- Subtítulo / Tag Tática -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-toxic-500/10 border border-toxic-500/30 mb-7">
-                    <span class="w-2 h-2 rounded-full bg-toxic-400 animate-pulse"></span>
-                    <p class="font-hud font-bold text-sm sm:text-lg uppercase tracking-[0.22em] text-toxic-400">
-                        [MS19] • COMANDO CENTRAL DE SOBREVIVÊNCIA
+                    <!-- Título Épico -->
+                    <h1
+                        class="font-epic font-black text-4xl sm:text-5xl xl:text-6xl uppercase tracking-wide leading-[1.08] mb-4 drop-shadow-[0_6px_26px_rgba(0,0,0,0.9)]">
+                        <span
+                            class="block text-slate-100 text-2xl sm:text-3xl xl:text-4xl font-bold tracking-[0.22em] mb-1">ALIANÇA</span>
+                        <span class="text-gold-metallic">MARQUES</span>
+                    </h1>
+
+                    <!-- Tag Tática -->
+                    <div
+                        class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-lg bg-moon-500/10 border border-moon-400/30 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-moon-400 shadow-[0_0_8px_#38bdf8] animate-pulse"></span>
+                        <p class="font-hud font-bold text-sm sm:text-base uppercase tracking-[0.2em] text-moon-300">
+                            [MS19] • COMANDO CENTRAL DE SOBREVIVÊNCIA
+                        </p>
+                    </div>
+
+                    <!-- Chamada Principal -->
+                    <p class="max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+                        Entre no nosso QG oficial no WhatsApp para coordenar ataques, defesas de colmeia, eventos do
+                        <strong class="text-white font-semibold">Reino 450</strong> e estratégias de evolução com toda a
+                        irmandade <strong class="text-gold-300 font-semibold">[MS19]</strong>.
                     </p>
+
+                    <!-- Botões de Ação -->
+                    <div
+                        class="flex flex-col sm:flex-row items-center lg:items-stretch justify-center lg:justify-start gap-3.5 max-w-xl mx-auto lg:mx-0">
+                        <!-- CTA Principal WhatsApp -->
+                        <a id="cta-whatsapp-btn" href="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" target="_blank"
+                            rel="noopener noreferrer"
+                            class="cta-shine w-full sm:flex-1 inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-gradient-to-r from-whats-500 to-emerald-500 hover:from-whats-400 hover:to-emerald-400 text-night-950 font-hud font-bold text-base sm:text-lg uppercase tracking-wider animate-pulse-whats transition-all duration-200 transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whats-400 focus-visible:ring-offset-2 focus-visible:ring-offset-night-950">
+                            <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z">
+                                </path>
+                            </svg>
+                            <span>Entrar no WhatsApp</span>
+                        </a>
+
+                        <!-- CTA Secundário: Copiar Link -->
+                        <button id="copy-invite-btn" type="button"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl bg-night-850/90 hover:bg-night-800 text-slate-200 hover:text-gold-200 border border-gold-500/35 hover:border-gold-400/75 font-hud font-bold text-base uppercase tracking-wider transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+                            <svg id="copy-icon" class="w-5 h-5 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="copy-btn-text">Copiar Link</span>
+                        </button>
+                    </div>
+
+                    <!-- Status de Rádio -->
+                    <div
+                        class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs font-hud uppercase tracking-widest text-slate-400">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-whats-400"></span> Canal Verificado
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-gold-400"></span> Alertas de Colmeia 24h
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-moon-400"></span> Exclusivo Membros MARQUES
+                        </span>
+                    </div>
+
+                    <!-- Painel de Dados Rápidos -->
+                    <div class="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto lg:mx-0">
+                        <div
+                            class="rounded-xl bg-night-900/90 border border-slate-800/90 hover:border-gold-500/40 px-3.5 py-3 text-center transition-colors">
+                            <p class="text-[10px] font-hud uppercase tracking-[0.2em] text-slate-500">Tag Oficial</p>
+                            <p class="font-hud font-bold text-lg text-gold-300 mt-0.5">[MS19]</p>
+                        </div>
+                        <div
+                            class="rounded-xl bg-night-900/90 border border-slate-800/90 hover:border-moon-400/40 px-3.5 py-3 text-center transition-colors">
+                            <p class="text-[10px] font-hud uppercase tracking-[0.2em] text-slate-500">Setor Ativo</p>
+                            <p class="font-hud font-bold text-lg text-white mt-0.5">REINO 450</p>
+                        </div>
+                        <div
+                            class="rounded-xl bg-night-900/90 border border-slate-800/90 hover:border-gold-500/40 px-3.5 py-3 text-center transition-colors">
+                            <p class="text-[10px] font-hud uppercase tracking-[0.2em] text-slate-500">Prontidão</p>
+                            <p class="font-hud font-bold text-lg text-moon-300 mt-0.5">24/7 ATIVA</p>
+                        </div>
+                        <div
+                            class="rounded-xl bg-night-900/90 border border-slate-800/90 hover:border-whats-500/40 px-3.5 py-3 text-center transition-colors">
+                            <p class="text-[10px] font-hud uppercase tracking-[0.2em] text-slate-500">Canal QG</p>
+                            <p class="font-hud font-bold text-lg text-whats-400 mt-0.5">WHATSAPP</p>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Chamada Principal -->
-                <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-zinc-300 leading-relaxed mb-10">
-                    Entre no nosso QG oficial no WhatsApp para coordenar ataques, defesas de colmeia, eventos do Reino 450 e estratégias de evolução com toda a aliança.
-                </p>
+                <!-- Coluna Direita: Pôster Oficial do Jogo com o Nome da Aliança -->
+                <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+                    <div class="relative w-full max-w-[320px] sm:max-w-[370px] lg:max-w-[400px] group">
+                        <!-- Halo Atrás da Arte (Lua Azul + Lanterna Dourada) -->
+                        <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-gold-500/30 via-moon-500/20 to-gold-400/25 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                            aria-hidden="true"></div>
 
-                <!-- Bloco de Ação (CTA Principal + Copiar Link) -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto">
-                    <!-- Botão Principal WhatsApp -->
-                    <a id="cta-whatsapp-btn" href="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" target="_blank" rel="noopener noreferrer" class="cta-shine w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-3 px-7 py-4 sm:py-5 rounded-xl bg-toxic-500 hover:bg-toxic-400 text-bunker-950 font-tactical font-bold text-base sm:text-lg uppercase tracking-wider animate-pulse-glow transition-all duration-200 transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-toxic-300 focus-visible:ring-offset-2 focus-visible:ring-offset-bunker-950">
-                        <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"></path>
-                        </svg>
-                        <span>ENTRAR NO GRUPO DO WHATSAPP</span>
-                    </a>
+                        <!-- Fagulhas Douradas Flutuantes -->
+                        <span
+                            class="absolute -left-3 top-1/3 w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_12px_#fbbf24] animate-ember pointer-events-none"
+                            aria-hidden="true"></span>
+                        <span
+                            class="absolute -right-2 top-1/4 w-1.5 h-1.5 rounded-full bg-moon-300 shadow-[0_0_10px_#7dd3fc] animate-ember pointer-events-none"
+                            style="animation-delay: 2.3s;" aria-hidden="true"></span>
+                        <span
+                            class="absolute left-6 -bottom-2 w-1.5 h-1.5 rounded-full bg-gold-300 shadow-[0_0_10px_#fde047] animate-ember pointer-events-none"
+                            style="animation-delay: 4.1s;" aria-hidden="true"></span>
 
-                    <!-- Botão Secundário: Copiar Link do Convite -->
-                    <button id="copy-invite-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 sm:py-5 rounded-xl bg-bunker-850/95 hover:bg-bunker-800 text-zinc-200 hover:text-white border border-zinc-700 hover:border-toxic-500/60 font-hud font-bold text-base uppercase tracking-wider transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-toxic-500">
-                        <svg id="copy-icon" class="w-5 h-5 text-toxic-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                        </svg>
-                        <span id="copy-btn-text">Copiar Link do Convite</span>
-                    </button>
-                </div>
-
-                <!-- Status de Rádio / Telemetria -->
-                <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs font-hud uppercase tracking-widest text-zinc-400">
-                    <span class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-toxic-500"></span> Canal Oficial Verificado
-                    </span>
-                    <span class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-hazard-500"></span> Alertas de Colmeia 24h
-                    </span>
-                    <span class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-toxic-500"></span> Exclusivo Membros MARQUES
-                    </span>
-                </div>
-
-                <!-- Painel HUD de Dados Rápidos -->
-                <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
-                    <div class="rounded-xl bg-bunker-900/90 border border-zinc-800/90 px-4 py-3.5 text-center backdrop-blur-sm">
-                        <p class="text-[11px] font-hud uppercase tracking-[0.2em] text-zinc-500">Tag Oficial</p>
-                        <p class="font-tactical font-bold text-lg sm:text-xl text-toxic-400 mt-0.5">[MS19]</p>
-                    </div>
-                    <div class="rounded-xl bg-bunker-900/90 border border-zinc-800/90 px-4 py-3.5 text-center backdrop-blur-sm">
-                        <p class="text-[11px] font-hud uppercase tracking-[0.2em] text-zinc-500">Setor Ativo</p>
-                        <p class="font-tactical font-bold text-lg sm:text-xl text-white mt-0.5">REINO 450</p>
-                    </div>
-                    <div class="rounded-xl bg-bunker-900/90 border border-zinc-800/90 px-4 py-3.5 text-center backdrop-blur-sm">
-                        <p class="text-[11px] font-hud uppercase tracking-[0.2em] text-zinc-500">Prontidão</p>
-                        <p class="font-tactical font-bold text-lg sm:text-xl text-hazard-400 mt-0.5">24/7 ATIVA</p>
-                    </div>
-                    <div class="rounded-xl bg-bunker-900/90 border border-zinc-800/90 px-4 py-3.5 text-center backdrop-blur-sm">
-                        <p class="text-[11px] font-hud uppercase tracking-[0.2em] text-zinc-500">Comunicação</p>
-                        <p class="font-tactical font-bold text-lg sm:text-xl text-white mt-0.5">WHATSAPP</p>
+                        <!-- Moldura Premium do Pôster -->
+                        <button type="button" data-lightbox-src="./assets/herois-marques.jpg"
+                            data-lightbox-alt="Arte Oficial da Aliança MARQUES — Plague: Last Asylum"
+                            aria-label="Ampliar arte oficial da Aliança MARQUES"
+                            class="gilded-frame block w-full rounded-2xl p-[3px] bg-gradient-to-b from-gold-300/80 via-gold-600/50 to-moon-500/50 shadow-[0_24px_60px_rgba(0,0,0,0.85)] transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+                            <div class="relative rounded-[13px] overflow-hidden bg-night-950 aspect-[9/16]">
+                                <img src="./assets/herois-marques.jpg"
+                                    alt="Herói Steampunk da Aliança MARQUES em Plague: Last Asylum"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+                                <!-- Vinheta Sutil nas Bordas -->
+                                <div
+                                    class="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[13px] pointer-events-none">
+                                </div>
+                                <!-- Selo Discreto de Ampliação -->
+                                <span
+                                    class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-night-950/75 backdrop-blur-md border border-gold-400/40 text-[11px] font-hud font-bold uppercase tracking-wider text-gold-200 opacity-85 group-hover:opacity-100 transition-opacity">
+                                    <svg class="w-3.5 h-3.5 text-gold-400" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <polyline points="9 21 3 21 3 15"></polyline>
+                                        <line x1="21" y1="3" x2="14" y2="10"></line>
+                                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                                    </svg>
+                                    <span>Ver Arte</span>
+                                </span>
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- SEÇÃO DE DIRETRIZES / O QUE VOCÊ ENCONTRA NO QG -->
-        <section id="diretrizes" class="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-bunker-900/80 border-y border-zinc-800/90 backdrop-blur-[2px]">
+        <section id="diretrizes"
+            class="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 bg-night-900/75 border-y border-slate-800/80 backdrop-blur-[2px]">
             <div class="max-w-6xl mx-auto">
 
                 <!-- Cabeçalho da Seção -->
-                <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 border-b border-zinc-800 pb-6">
+                <div
+                    class="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 border-b border-slate-800/90 pb-6">
                     <div>
-                        <div class="flex items-center gap-2 text-toxic-400 font-hud font-bold text-xs uppercase tracking-[0.22em] mb-1.5">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <div
+                            class="flex items-center gap-2 text-gold-400 font-hud font-bold text-xs uppercase tracking-[0.22em] mb-1.5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                aria-hidden="true">
                                 <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
                                 <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
                                 <circle cx="12" cy="12" r="2"></circle>
@@ -391,24 +497,28 @@
                             </svg>
                             <span>BRIEFING OPERACIONAL • QG OFICIAL</span>
                         </div>
-                        <h2 class="font-tactical font-bold text-2xl sm:text-4xl text-white uppercase tracking-wide">
+                        <h2 class="font-epic font-bold text-2xl sm:text-4xl text-white uppercase tracking-wide">
                             O que você encontra no QG
                         </h2>
                     </div>
-                    <p class="text-xs sm:text-sm font-hud uppercase tracking-widest text-zinc-400">
+                    <p class="text-xs sm:text-sm font-hud uppercase tracking-widest text-slate-400">
                         DIRETRIZES TÁTICAS • REINO 450
                     </p>
                 </div>
 
-                <!-- Grid com os 3 Cards Táticos -->
+                <!-- Grid com os 3 Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                     <!-- Card 1: Coordenação de Rallies e Guerras -->
-                    <article class="reveal hud-corner bg-bunker-850/95 border border-zinc-800 hover:border-toxic-500/50 rounded-xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col justify-between group">
+                    <article
+                        class="reveal gilded-frame bg-night-850/90 border border-slate-800 hover:border-gold-500/50 rounded-xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex flex-col justify-between group">
                         <div>
                             <div class="flex items-center justify-between mb-5">
-                                <div class="w-12 h-12 rounded-lg bg-toxic-500/10 border border-toxic-500/30 flex items-center justify-center text-toxic-400 group-hover:bg-toxic-500 group-hover:text-bunker-950 transition-colors duration-300">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-gold-500/15 border border-gold-500/35 flex items-center justify-center text-gold-400 group-hover:bg-gold-500 group-hover:text-night-950 transition-colors duration-300">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
                                         <circle cx="12" cy="12" r="10"></circle>
                                         <circle cx="12" cy="12" r="3"></circle>
                                         <line x1="12" y1="2" x2="12" y2="5"></line>
@@ -417,66 +527,82 @@
                                         <line x1="19" y1="12" x2="22" y2="12"></line>
                                     </svg>
                                 </div>
-                                <span class="font-hud font-bold text-xs text-zinc-500 tracking-widest">MOD // 01</span>
+                                <span class="font-hud font-bold text-xs text-slate-500 tracking-widest">MOD // 01</span>
                             </div>
-                            <h3 class="font-tactical font-bold text-xl text-white uppercase tracking-wide mb-3">
+                            <h3 class="font-epic font-bold text-lg sm:text-xl text-white uppercase tracking-wide mb-3">
                                 Coordenação de Rallies e Guerras
                             </h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Alertas em tempo real para ataques conjuntos, defesa de território e eventos do Reino 450. Nunca fique de fora de um rally decisivo.
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Alertas em tempo real para ataques conjuntos, defesa de território e eventos do Reino
+                                450. Nunca fique de fora de um rally decisivo.
                             </p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-toxic-400">
-                            <span class="w-1.5 h-1.5 bg-toxic-400 rounded-full"></span>
+                        <div
+                            class="mt-6 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-gold-400">
+                            <span class="w-1.5 h-1.5 bg-gold-400 rounded-full"></span>
                             <span>Resposta Rápida em Combate</span>
                         </div>
                     </article>
 
                     <!-- Card 2: Dicas e Evolução Rápida -->
-                    <article class="reveal hud-corner hud-corner-hazard bg-bunker-850/95 border border-zinc-800 hover:border-hazard-500/50 rounded-xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col justify-between group" style="transition-delay: 80ms;">
+                    <article
+                        class="reveal gilded-frame gilded-frame-moon bg-night-850/90 border border-slate-800 hover:border-moon-400/50 rounded-xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex flex-col justify-between group"
+                        style="transition-delay: 80ms;">
                         <div>
                             <div class="flex items-center justify-between mb-5">
-                                <div class="w-12 h-12 rounded-lg bg-hazard-500/10 border border-hazard-500/30 flex items-center justify-center text-hazard-400 group-hover:bg-hazard-500 group-hover:text-bunker-950 transition-colors duration-300">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-moon-500/15 border border-moon-400/35 flex items-center justify-center text-moon-300 group-hover:bg-moon-400 group-hover:text-night-950 transition-colors duration-300">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
                                         <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
                                     </svg>
                                 </div>
-                                <span class="font-hud font-bold text-xs text-zinc-500 tracking-widest">MOD // 02</span>
+                                <span class="font-hud font-bold text-xs text-slate-500 tracking-widest">MOD // 02</span>
                             </div>
-                            <h3 class="font-tactical font-bold text-xl text-white uppercase tracking-wide mb-3">
+                            <h3 class="font-epic font-bold text-lg sm:text-xl text-white uppercase tracking-wide mb-3">
                                 Dicas e Evolução Rápida
                             </h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Guias de heróis, tropas, pesquisa e otimização de recursos no Plague: Last Asylum. Maximize seu poder de combate com ajuda dos veteranos.
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Guias de heróis, tropas, pesquisa e otimização de recursos no Plague: Last Asylum.
+                                Maximize seu poder de combate com ajuda dos veteranos.
                             </p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-hazard-400">
-                            <span class="w-1.5 h-1.5 bg-hazard-400 rounded-full"></span>
+                        <div
+                            class="mt-6 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-moon-300">
+                            <span class="w-1.5 h-1.5 bg-moon-400 rounded-full"></span>
                             <span>Inteligência &amp; Estratégia</span>
                         </div>
                     </article>
 
                     <!-- Card 3: Regras de Convivência e Respeito -->
-                    <article class="reveal hud-corner bg-bunker-850/95 border border-zinc-800 hover:border-toxic-500/50 rounded-xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col justify-between group" style="transition-delay: 160ms;">
+                    <article
+                        class="reveal gilded-frame bg-night-850/90 border border-slate-800 hover:border-gold-500/50 rounded-xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,0,0,0.5)] flex flex-col justify-between group"
+                        style="transition-delay: 160ms;">
                         <div>
                             <div class="flex items-center justify-between mb-5">
-                                <div class="w-12 h-12 rounded-lg bg-toxic-500/10 border border-toxic-500/30 flex items-center justify-center text-toxic-400 group-hover:bg-toxic-500 group-hover:text-bunker-950 transition-colors duration-300">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-whats-500/15 border border-whats-500/35 flex items-center justify-center text-whats-400 group-hover:bg-whats-500 group-hover:text-night-950 transition-colors duration-300">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
                                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                                         <path d="m9 12 2 2 4-4"></path>
                                     </svg>
                                 </div>
-                                <span class="font-hud font-bold text-xs text-zinc-500 tracking-widest">MOD // 03</span>
+                                <span class="font-hud font-bold text-xs text-slate-500 tracking-widest">MOD // 03</span>
                             </div>
-                            <h3 class="font-tactical font-bold text-xl text-white uppercase tracking-wide mb-3">
+                            <h3 class="font-epic font-bold text-lg sm:text-xl text-white uppercase tracking-wide mb-3">
                                 Regras de Convivência e Respeito
                             </h3>
-                            <p class="text-zinc-400 text-sm leading-relaxed">
-                                Comunicação ativa, foco no crescimento coletivo e zero toxicidade entre aliados. Ao entrar no grupo, identifique-se com seu Nick do jogo.
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Comunicação ativa, foco no crescimento coletivo e zero toxicidade entre aliados. Ao
+                                entrar no grupo, identifique-se com seu Nick do jogo.
                             </p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-toxic-400">
-                            <span class="w-1.5 h-1.5 bg-toxic-400 rounded-full"></span>
+                        <div
+                            class="mt-6 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-whats-400">
+                            <span class="w-1.5 h-1.5 bg-whats-400 rounded-full"></span>
                             <span>Disciplina &amp; Irmandade</span>
                         </div>
                     </article>
@@ -485,95 +611,195 @@
             </div>
         </section>
 
-        <!-- SEÇÃO DE PROTOCOLO DE INGRESSO (3 Passos Simples) -->
-        <section id="protocolo" class="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6">
+        <!-- SEÇÃO EM DESTAQUE: EMBLEMA OFICIAL + PROTOCOLO DE INGRESSO -->
+        <section id="emblema" class="scroll-mt-20 py-16 sm:py-24 px-4 sm:px-6">
             <div class="max-w-6xl mx-auto">
-                <div class="reveal text-center max-w-2xl mx-auto mb-12">
-                    <span class="inline-block font-hud font-bold text-xs uppercase tracking-[0.22em] text-hazard-400 mb-2">
-                        PROTOCOLO DE INGRESSO • 3 PASSOS
-                    </span>
-                    <h2 class="font-tactical font-bold text-2xl sm:text-4xl text-white uppercase tracking-wide mb-3">
-                        Como se integrar ao Esquadrão
-                    </h2>
-                    <p class="text-sm sm:text-base text-zinc-400">
-                        Siga o procedimento rápido abaixo para liberar sua comunicação com os comandantes e aliados da [MS19].
-                    </p>
-                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-                    <div class="reveal rounded-xl bg-bunker-900/85 border border-zinc-800/90 p-6 relative overflow-hidden">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="w-9 h-9 rounded-lg bg-toxic-500/15 border border-toxic-500/40 font-tactical font-bold text-toxic-400 flex items-center justify-center">01</span>
-                            <h3 class="font-tactical font-bold text-lg text-white uppercase tracking-wide">Acesse o Grupo</h3>
+                    <!-- Coluna Esquerda: Emblema Oficial com Anéis Orbitais -->
+                    <div class="reveal lg:col-span-5 flex flex-col items-center">
+                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center group">
+                            <!-- Halo Dourado + Lunar -->
+                            <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-gold-500/30 via-moon-500/20 to-gold-300/30 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+                                aria-hidden="true"></div>
+
+                            <!-- Anel Orbital Externo -->
+                            <div class="absolute inset-0 rounded-full border border-dashed border-gold-400/35 animate-orbit-slow pointer-events-none"
+                                aria-hidden="true">
+                                <span
+                                    class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-gold-300 shadow-[0_0_10px_#fde047]"></span>
+                            </div>
+
+                            <!-- Anel Orbital Interno -->
+                            <div class="absolute inset-3 rounded-full border border-moon-400/25 animate-orbit-reverse pointer-events-none"
+                                aria-hidden="true">
+                                <span
+                                    class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-moon-300 shadow-[0_0_8px_#7dd3fc]"></span>
+                            </div>
+
+                            <!-- Medalhão do Emblema -->
+                            <button type="button" data-lightbox-src="./assets/emblema-marques.jpg"
+                                data-lightbox-alt="Emblema Oficial da Aliança MARQUES — Plague: Last Asylum"
+                                aria-label="Ampliar emblema oficial da Aliança MARQUES"
+                                class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden p-[3px] bg-gradient-to-b from-gold-200 via-gold-500 to-gold-700 shadow-[0_0_50px_rgba(245,158,11,0.28)] animate-float-slow transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+                                <img src="./assets/emblema-marques.jpg"
+                                    alt="Emblema Oficial da Aliança MARQUES — Plague: Last Asylum"
+                                    class="w-full h-full rounded-full object-cover scale-[1.02] bg-night-950">
+                            </button>
                         </div>
-                        <p class="text-sm text-zinc-400 leading-relaxed">
-                            Clique no botão oficial do WhatsApp ou copie o link de convite para entrar diretamente no QG da aliança.
+
+                        <p
+                            class="mt-4 font-hud font-bold text-xs uppercase tracking-[0.24em] text-gold-300/90 text-center">
+                            BRASÃO OFICIAL • ALIANÇA MARQUES [MS19]
                         </p>
                     </div>
 
-                    <div class="reveal rounded-xl bg-bunker-900/85 border border-zinc-800/90 p-6 relative overflow-hidden" style="transition-delay: 80ms;">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="w-9 h-9 rounded-lg bg-hazard-500/15 border border-hazard-500/40 font-tactical font-bold text-hazard-400 flex items-center justify-center">02</span>
-                            <h3 class="font-tactical font-bold text-lg text-white uppercase tracking-wide">Informe seu Nick</h3>
+                    <!-- Coluna Direita: Protocolo de Ingresso (3 Passos) -->
+                    <div class="lg:col-span-7">
+                        <div class="reveal mb-8 text-center lg:text-left">
+                            <span
+                                class="inline-block font-hud font-bold text-xs uppercase tracking-[0.22em] text-moon-300 mb-2">
+                                PROTOCOLO DE INGRESSO • 3 PASSOS
+                            </span>
+                            <h2
+                                class="font-epic font-bold text-2xl sm:text-4xl text-white uppercase tracking-wide mb-3">
+                                Como se integrar ao Esquadrão
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-400">
+                                Siga o procedimento rápido abaixo para liberar sua comunicação com os comandantes e
+                                aliados da <strong class="text-gold-300">[MS19]</strong>.
+                            </p>
                         </div>
-                        <p class="text-sm text-zinc-400 leading-relaxed">
-                            Assim que entrar, envie seu <strong class="text-zinc-200 font-semibold">Nick exato do jogo</strong> para que a liderança reconheça você no Reino 450.
-                        </p>
-                    </div>
 
-                    <div class="reveal rounded-xl bg-bunker-900/85 border border-zinc-800/90 p-6 relative overflow-hidden" style="transition-delay: 160ms;">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="w-9 h-9 rounded-lg bg-toxic-500/15 border border-toxic-500/40 font-tactical font-bold text-toxic-400 flex items-center justify-center">03</span>
-                            <h3 class="font-tactical font-bold text-lg text-white uppercase tracking-wide">Fique em Alerta</h3>
+                        <div class="space-y-4">
+                            <!-- Passo 1 -->
+                            <div
+                                class="reveal flex items-start gap-4 rounded-xl bg-night-900/85 border border-slate-800/90 hover:border-gold-500/40 p-5 transition-colors">
+                                <span
+                                    class="w-11 h-11 rounded-lg bg-gold-500/15 border border-gold-500/40 font-epic font-bold text-gold-300 flex items-center justify-center shrink-0">01</span>
+                                <div>
+                                    <h3
+                                        class="font-epic font-bold text-base sm:text-lg text-white uppercase tracking-wide mb-1">
+                                        Acesse o Grupo Oficial</h3>
+                                    <p class="text-sm text-slate-400 leading-relaxed">
+                                        Clique no botão oficial do WhatsApp ou copie o link de convite para entrar
+                                        diretamente no QG da aliança.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Passo 2 -->
+                            <div class="reveal flex items-start gap-4 rounded-xl bg-night-900/85 border border-slate-800/90 hover:border-moon-400/40 p-5 transition-colors"
+                                style="transition-delay: 80ms;">
+                                <span
+                                    class="w-11 h-11 rounded-lg bg-moon-500/15 border border-moon-400/40 font-epic font-bold text-moon-300 flex items-center justify-center shrink-0">02</span>
+                                <div>
+                                    <h3
+                                        class="font-epic font-bold text-base sm:text-lg text-white uppercase tracking-wide mb-1">
+                                        Informe seu Nick do Jogo</h3>
+                                    <p class="text-sm text-slate-400 leading-relaxed">
+                                        Assim que entrar, envie seu <strong class="text-slate-200 font-semibold">Nick
+                                            exato no Plague: Last Asylum</strong> para que a liderança reconheça você no
+                                        Reino 450.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Passo 3 -->
+                            <div class="reveal flex items-start gap-4 rounded-xl bg-night-900/85 border border-slate-800/90 hover:border-whats-500/40 p-5 transition-colors"
+                                style="transition-delay: 160ms;">
+                                <span
+                                    class="w-11 h-11 rounded-lg bg-whats-500/15 border border-whats-500/40 font-epic font-bold text-whats-400 flex items-center justify-center shrink-0">03</span>
+                                <div>
+                                    <h3
+                                        class="font-epic font-bold text-base sm:text-lg text-white uppercase tracking-wide mb-1">
+                                        Acompanhe os Chamados</h3>
+                                    <p class="text-sm text-slate-400 leading-relaxed">
+                                        Fique atento aos avisos de rallies, defesa da colmeia e dicas dos veteranos para
+                                        crescer junto com a MARQUES.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                        <p class="text-sm text-zinc-400 leading-relaxed">
-                            Acompanhe os avisos de rallies, eventos da colmeia e dicas dos veteranos para evoluir junto com a MARQUES.
-                        </p>
                     </div>
                 </div>
 
                 <!-- Banner CTA Final -->
-                <div class="reveal hud-corner rounded-2xl bg-gradient-to-br from-bunker-850 via-bunker-900 to-bunker-950 border border-toxic-500/30 p-7 sm:p-10 text-center relative overflow-hidden shadow-[0_0_40px_rgba(34,197,94,0.08)]">
-                    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[360px] h-[180px] bg-toxic-500/15 rounded-full blur-[90px] pointer-events-none" aria-hidden="true"></div>
-                    <p class="font-hud font-bold text-xs uppercase tracking-[0.22em] text-toxic-400 mb-2">
-                        REFORÇOS CONVOCADOS • REINO 450
-                    </p>
-                    <h2 class="font-tactical font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mb-3">
-                        Pronto para defender a Colmeia com a MARQUES?
-                    </h2>
-                    <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-7">
-                        Junte-se agora ao canal oficial no WhatsApp e conecte-se com o esquadrão <strong class="text-zinc-200">[MS19]</strong>.
-                    </p>
-                    <a href="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" target="_blank" rel="noopener noreferrer" class="cta-shine inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-toxic-500 hover:bg-toxic-400 text-bunker-950 font-tactical font-bold text-sm sm:text-base uppercase tracking-wider shadow-lg shadow-toxic-500/25 transition-all duration-200 transform hover:-translate-y-0.5">
-                        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"></path>
-                        </svg>
-                        <span>ACESSAR QG NO WHATSAPP</span>
-                    </a>
+                <div
+                    class="reveal gilded-frame rounded-2xl bg-gradient-to-br from-night-850 via-night-900 to-night-950 border border-gold-500/35 p-7 sm:p-11 relative overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
+                    <!-- Luz Ambiente de Lanterna -->
+                    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-[200px] bg-gold-500/15 rounded-full blur-[95px] pointer-events-none"
+                        aria-hidden="true"></div>
+                    <!-- Marca d'água sutil do emblema no canto -->
+                    <img src="./assets/emblema-marques.jpg" alt="" aria-hidden="true"
+                        class="hidden md:block absolute -right-10 -bottom-10 w-56 h-56 rounded-full opacity-[0.12] pointer-events-none select-none">
+
+                    <div
+                        class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-7 text-center lg:text-left">
+                        <div class="flex flex-col sm:flex-row items-center gap-5">
+                            <div
+                                class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden p-[2px] bg-gradient-to-b from-gold-300 to-gold-600 shadow-[0_0_25px_rgba(245,158,11,0.35)] shrink-0">
+                                <img src="./assets/emblema-marques.jpg" alt="Emblema MARQUES"
+                                    class="w-full h-full rounded-full object-cover scale-[1.02]">
+                            </div>
+                            <div>
+                                <p class="font-hud font-bold text-xs uppercase tracking-[0.22em] text-gold-400 mb-1.5">
+                                    REFORÇOS CONVOCADOS • REINO 450
+                                </p>
+                                <h2
+                                    class="font-epic font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mb-1.5">
+                                    Pronto para defender a Colmeia?
+                                </h2>
+                                <p class="text-sm sm:text-base text-slate-400 max-w-xl">
+                                    Conecte-se agora ao QG oficial no WhatsApp e lute lado a lado com o esquadrão
+                                    <strong class="text-gold-300">[MS19] MARQUES</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" target="_blank"
+                            rel="noopener noreferrer"
+                            class="cta-shine w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-gradient-to-r from-whats-500 to-emerald-500 hover:from-whats-400 hover:to-emerald-400 text-night-950 font-hud font-bold text-base uppercase tracking-wider shadow-lg shadow-whats-500/25 transition-all duration-200 transform hover:-translate-y-0.5">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z">
+                                </path>
+                            </svg>
+                            <span>Acessar QG no WhatsApp</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Rodapé Tático -->
-    <footer class="relative z-10 bg-bunker-950/95 border-t border-zinc-800/90 py-8 px-4 sm:px-6">
+    <!-- Rodapé -->
+    <footer class="relative z-10 bg-night-950/95 border-t border-slate-800/80 py-8 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-center sm:text-left">
-                <p class="font-hud font-bold text-sm uppercase tracking-wider text-zinc-300">
-                    ALIANÇA <span class="text-toxic-400">MARQUES</span> <span class="text-zinc-500">[MS19]</span> • REINO 450
-                </p>
-                <p class="text-xs text-zinc-500 mt-0.5">
-                    Plague: Last Asylum • Portal Oficial de Recrutamento e Comunicação
-                </p>
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <img src="./assets/emblema-marques.jpg" alt="Emblema MARQUES"
+                    class="w-10 h-10 rounded-full border border-gold-500/50 object-cover shrink-0">
+                <div>
+                    <p class="font-hud font-bold text-sm uppercase tracking-wider text-slate-200">
+                        ALIANÇA <span class="text-gold-300">MARQUES</span> <span class="text-slate-500">[MS19]</span> •
+                        REINO 450
+                    </p>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Plague: Last Asylum • Portal Oficial de Recrutamento e Comunicação
+                    </p>
+                </div>
             </div>
 
-            <div class="flex items-center gap-4">
-                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-bunker-900 border border-zinc-800 text-xs font-hud uppercase tracking-wider text-zinc-400">
-                    <span class="w-1.5 h-1.5 rounded-full bg-toxic-500 animate-pulse"></span>
+            <div class="flex items-center gap-3">
+                <span
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-night-900 border border-slate-800 text-xs font-hud uppercase tracking-wider text-slate-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-whats-400 animate-pulse"></span>
                     <span>FREQUÊNCIA ATIVA • R-450</span>
                 </span>
-                <a href="#topo" aria-label="Voltar ao topo" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-bunker-900 hover:bg-bunker-800 text-zinc-400 hover:text-toxic-400 border border-zinc-800 hover:border-toxic-500/40 transition-colors">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <a href="#topo" aria-label="Voltar ao topo"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-night-900 hover:bg-night-800 text-slate-400 hover:text-gold-300 border border-slate-800 hover:border-gold-500/40 transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        aria-hidden="true">
                         <polyline points="18 15 12 9 6 15"></polyline>
                     </svg>
                 </a>
@@ -581,17 +807,35 @@
         </div>
     </footer>
 
-    <!-- Toast Tático de Confirmação -->
-    <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-bunker-850 border border-toxic-500/50 shadow-[0_8px_30px_rgba(0,0,0,0.7)] text-sm font-hud font-bold uppercase tracking-wider text-toxic-300">
-            <svg class="w-4 h-4 text-toxic-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+    <!-- Lightbox para Ampliar Artes da Aliança -->
+    <div id="art-lightbox" role="dialog" aria-modal="true" aria-label="Visualização da arte oficial"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <button id="lightbox-close" type="button" aria-label="Fechar visualização"
+            class="absolute top-4 right-4 w-11 h-11 rounded-full bg-night-900/90 hover:bg-night-800 border border-gold-500/40 text-slate-200 hover:text-gold-300 flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <img id="lightbox-img" src="" alt=""
+            class="max-h-[88vh] max-w-[92vw] rounded-2xl border border-gold-400/50 shadow-[0_0_60px_rgba(245,158,11,0.25)] object-contain">
+    </div>
+
+    <!-- Toast de Confirmação ao Copiar Link -->
+    <div id="copy-toast" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div
+            class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-night-850 border border-whats-500/50 shadow-[0_8px_30px_rgba(0,0,0,0.75)] text-sm font-hud font-bold uppercase tracking-wider text-whats-400">
+            <svg class="w-4 h-4 text-whats-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
             <span>Link do convite copiado!</span>
         </div>
     </div>
 
-    <!-- Script de Interação (Cópia do Convite + Reveal ao Rolar) -->
+    <!-- Script de Interações (Copiar Convite + Lightbox + Reveal ao Rolar) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const ctaWhatsappBtn = document.getElementById('cta-whatsapp-btn');
@@ -611,7 +855,7 @@
                 if (success) {
                     copyBtnText.textContent = 'Link copiado!';
                     copyIcon.innerHTML = checkSvgPath;
-                    copyInviteBtn.classList.add('border-toxic-500', 'text-toxic-400', 'bg-toxic-500/10');
+                    copyInviteBtn.classList.add('border-whats-500', 'text-whats-400', 'bg-whats-500/10');
                     copyToast.classList.remove('opacity-0', 'translate-y-3');
                     copyToast.classList.add('opacity-100', 'translate-y-0');
                 } else {
@@ -619,9 +863,9 @@
                 }
 
                 resetTimer = setTimeout(() => {
-                    copyBtnText.textContent = 'Copiar Link do Convite';
+                    copyBtnText.textContent = 'Copiar Link';
                     copyIcon.innerHTML = copySvgPath;
-                    copyInviteBtn.classList.remove('border-toxic-500', 'text-toxic-400', 'bg-toxic-500/10');
+                    copyInviteBtn.classList.remove('border-whats-500', 'text-whats-400', 'bg-whats-500/10');
                     copyToast.classList.add('opacity-0', 'translate-y-3');
                     copyToast.classList.remove('opacity-100', 'translate-y-0');
                 }, 2600);
@@ -660,6 +904,37 @@
                 }
             });
 
+            // Lightbox de visualização das artes oficiais
+            const lightbox = document.getElementById('art-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            const closeLightbox = () => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+                trigger.addEventListener('click', () => {
+                    lightboxImg.src = trigger.dataset.lightboxSrc;
+                    lightboxImg.alt = trigger.dataset.lightboxAlt || 'Arte da Aliança MARQUES';
+                    lightbox.classList.remove('hidden');
+                    lightbox.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+
             // Animação suave de entrada dos elementos ao rolar
             const revealElements = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
@@ -679,4 +954,5 @@
         });
     </script>
 </body>
+
 </html>
