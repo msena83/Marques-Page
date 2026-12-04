@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwODIyMzA1MTkzMTk4ODQ5ODkxMyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzE2NGYwMzU1ZDdjNWQ2YWZfaW5kZXguaHRtbC04MzUifSwiZXhwIjoxNzk2Mzk1MzA4LCJpYXQiOjE3OTYzOTE3MDgsImFsZyI6IlJTMjU2In0.AtEWOfz5EbgPwcNTeMAZMB_4bS2s-7P4gkj_HmMQODdsSFOojLBdkn9Ken51bmuOmT9QWQyTFcYw9xgEh5BQPyP7OZnmVX9VNG77-w7ecanvqG5XTeSH66ZVlmYOusaL8Etj4DscqDLDkfY_JPN9WyHaQHLPF4aTOCYf658CjC_HWJmsN6rzn66IxPbic_p2WkTzsxS4LK2BtmjJ-9nFu2TPJ-7O4JfC3QVikyLAGdEaxBig4poyvlWmIxV2kk-YQEClF7sqELF31F-D7xs4UvaiKpGSNUFns8yVHykzJBzK_azwXAOVdn6hrx8Du7qFUAH1poXhPBYJQYoiIWUk6Q","c_164f0355d7c5d6af_index.html-835")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIANÇA MARQUES [MS19] • Reino 450 | Plague: Last Asylum</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Chakra Petch & Rajdhani (Tático/Militar) + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Rajdhani:wght@600;700&amp;display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tactical: ['Chakra Petch', 'sans-serif'],
+                        hud: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        bunker: {
+                            950: '#060807',
+                            900: '#0b0f0d',
+                            850: '#101613',
+                            800: '#161f1b',
+                        },
+                        toxic: {
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        },
+                        hazard: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    animation: {
+                        'radar-spin': 'spin 12s linear infinite',
+                        'pulse-glow': 'pulseGlow 2.5s infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0.5)' },
+                            '50%': { boxShadow: '0 0 38px rgba(34, 197, 94, 0.8), 0 0 0 10px rgba(34, 197, 94, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura de grade militar e radar sutil */
+        .tactical-grid {
+            background-image: 
+                linear-gradient(to right, rgba(34, 197, 94, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 197, 94, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        /* Faixa de alerta diagonal estilo Biohazard */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(245, 158, 11, 0.14),
+                rgba(245, 158, 11, 0.14) 10px,
+                rgba(6, 8, 7, 0.8) 10px,
+                rgba(6, 8, 7, 0.8) 20px
+            );
+        }
+        /* Cantos chanfrados estilo HUD militar */
+        .hud-corner {
+            position: relative;
+        }
+        .hud-corner::before, .hud-corner::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #22c55e;
+            pointer-events: none;
+        }
+        .hud-corner::before {
+            top: -1px;
+            left: -1px;
+            border-top-width: 2px;
+            border-left-width: 2px;
+        }
+        .hud-corner::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom-width: 2px;
+            border-right-width: 2px;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-top-32{top:-8rem}.bottom-0{bottom:0px}.left-1\/2{left:50%}.right-0{right:0px}.top-0{top:0px}.top-28{top:7rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mt-0\.5{margin-top:0.125rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-0\.5{height:0.125rem}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-\[340px\]{height:340px}.h-\[400px\]{height:400px}.h-\[540px\]{height:540px}.h-\[70\%\]{height:70%}.max-h-\[82vh\]{max-height:82vh}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-1\/2{width:50%}.w-10{width:2.5rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-\[400px\]{width:400px}.w-\[540px\]{width:540px}.w-\[600px\]{width:600px}.w-\[70\%\]{width:70%}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.origin-left{transform-origin:left}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes pulseGlow{0%, 100%{box-shadow:0 0 20px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0.5)}50%{box-shadow:0 0 38px rgba(34, 197, 94, 0.8), 0 0 0 10px rgba(34, 197, 94, 0)}}.animate-pulse-glow{animation:pulseGlow 2.5s infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-radar-spin{animation:spin 12s linear infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-hazard-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-hazard-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-toxic-500\/10{border-color:rgb(34 197 94 / 0.1)}.border-toxic-500\/15{border-color:rgb(34 197 94 / 0.15)}.border-toxic-500\/30{border-color:rgb(34 197 94 / 0.3)}.border-toxic-500\/40{border-color:rgb(34 197 94 / 0.4)}.border-toxic-500\/50{border-color:rgb(34 197 94 / 0.5)}.border-zinc-600{--tw-border-opacity:1;border-color:rgb(82 82 91 / var(--tw-border-opacity, 1))}.border-zinc-700{--tw-border-opacity:1;border-color:rgb(63 63 70 / var(--tw-border-opacity, 1))}.border-zinc-800{--tw-border-opacity:1;border-color:rgb(39 39 42 / var(--tw-border-opacity, 1))}.border-zinc-800\/80{border-color:rgb(39 39 42 / 0.8)}.border-zinc-800\/90{border-color:rgb(39 39 42 / 0.9)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-bunker-800{--tw-bg-opacity:1;background-color:rgb(22 31 27 / var(--tw-bg-opacity, 1))}.bg-bunker-850{--tw-bg-opacity:1;background-color:rgb(16 22 19 / var(--tw-bg-opacity, 1))}.bg-bunker-900{--tw-bg-opacity:1;background-color:rgb(11 15 13 / var(--tw-bg-opacity, 1))}.bg-bunker-900\/80{background-color:rgb(11 15 13 / 0.8)}.bg-bunker-950{--tw-bg-opacity:1;background-color:rgb(6 8 7 / var(--tw-bg-opacity, 1))}.bg-bunker-950\/85{background-color:rgb(6 8 7 / 0.85)}.bg-hazard-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-hazard-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-hazard-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-toxic-400{--tw-bg-opacity:1;background-color:rgb(74 222 128 / var(--tw-bg-opacity, 1))}.bg-toxic-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-toxic-500\/10{background-color:rgb(34 197 94 / 0.1)}.bg-toxic-500\/15{background-color:rgb(34 197 94 / 0.15)}.bg-toxic-500\/20{background-color:rgb(34 197 94 / 0.2)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-toxic-400{--tw-gradient-from:#4ade80 var(--tw-gradient-from-position);--tw-gradient-to:rgb(74 222 128 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-toxic-500\/30{--tw-gradient-from:rgb(34 197 94 / 0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 197 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-emerald-300{--tw-gradient-to:rgb(110 231 183 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #6ee7b7 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-toxic-500{--tw-gradient-to:#22c55e var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.fill-current{fill:currentColor}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-16{padding-bottom:4rem}.pb-6{padding-bottom:1.5rem}.pt-12{padding-top:3rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-hud{font-family:Rajdhani, sans-serif}.font-sans{font-family:Inter, sans-serif}.font-tactical{font-family:Chakra Petch, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-\[0\.18em\]{letter-spacing:0.18em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-bunker-950{--tw-text-opacity:1;color:rgb(6 8 7 / var(--tw-text-opacity, 1))}.text-hazard-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-toxic-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231 / var(--tw-text-opacity, 1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216 / var(--tw-text-opacity, 1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-50{opacity:0.5}.shadow-\[0_0_15px_rgba\(34\2c 197\2c 94\2c 0\.2\)\]{--tw-shadow:0 0 15px rgba(34,197,94,0.2);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(245\2c 158\2c 11\2c 0\.12\)\]{--tw-shadow:0 0 20px rgba(245,158,11,0.12);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_50px_rgba\(0\2c 0\2c 0\2c 0\.9\)\]{--tw-shadow:0 0 50px rgba(0,0,0,0.9);--tw-shadow-colored:0 0 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-toxic-500\/20{--tw-shadow-color:rgb(34 197 94 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur-\[130px\]{--tw-blur:blur(130px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[140px\]{--tw-blur:blur(140px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_4px_24px_rgba\(0\2c 0\2c 0\2c 0\.9\)\]{--tw-drop-shadow:drop-shadow(0 4px 24px rgba(0,0,0,0.9));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.selection\:bg-toxic-500 *::selection{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.selection\:text-bunker-950 *::selection{--tw-text-opacity:1;color:rgb(6 8 7 / var(--tw-text-opacity, 1))}.selection\:bg-toxic-500::selection{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.selection\:text-bunker-950::selection{--tw-text-opacity:1;color:rgb(6 8 7 / var(--tw-text-opacity, 1))}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-hazard-500\/50:hover{border-color:rgb(245 158 11 / 0.5)}.hover\:border-toxic-500\/40:hover{border-color:rgb(34 197 94 / 0.4)}.hover\:border-toxic-500\/50:hover{border-color:rgb(34 197 94 / 0.5)}.hover\:border-toxic-500\/60:hover{border-color:rgb(34 197 94 / 0.6)}.hover\:bg-bunker-800:hover{--tw-bg-opacity:1;background-color:rgb(22 31 27 / var(--tw-bg-opacity, 1))}.hover\:bg-toxic-400:hover{--tw-bg-opacity:1;background-color:rgb(74 222 128 / var(--tw-bg-opacity, 1))}.hover\:bg-zinc-700:hover{--tw-bg-opacity:1;background-color:rgb(63 63 70 / var(--tw-bg-opacity, 1))}.hover\:bg-zinc-800:hover{--tw-bg-opacity:1;background-color:rgb(39 39 42 / var(--tw-bg-opacity, 1))}.hover\:text-toxic-400:hover{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-toxic-500:focus{--tw-border-opacity:1;border-color:rgb(34 197 94 / var(--tw-border-opacity, 1))}.group:hover .group-hover\:bg-hazard-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-toxic-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-bunker-950{--tw-text-opacity:1;color:rgb(6 8 7 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:flex{display:flex}.sm\:h-7{height:1.75rem}.sm\:h-\[760px\]{height:760px}.sm\:w-7{width:1.75rem}.sm\:w-\[760px\]{width:760px}.sm\:w-auto{width:auto}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:gap-8{gap:2rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.sm\:pb-24{padding-bottom:6rem}.sm\:pt-20{padding-top:5rem}.sm\:text-left{text-align:left}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:text-7xl{font-size:4.5rem;line-height:1}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
+<body class="bg-bunker-950 text-zinc-200 font-sans antialiased selection:bg-toxic-500 selection:text-bunker-950 overflow-x-hidden relative min-h-screen flex flex-col">
+
+    <!-- Camada de Fundo Atmosférica (Grade Tática + Radar + Glow Biohazard) -->
+    <div class="fixed inset-0 z-0 pointer-events-none tactical-grid">
+        <!-- Glow Esmeralda Biohazard Superior -->
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[340px] bg-toxic-500/15 rounded-full blur-[130px]"></div>
+        <!-- Glow Âmbar Alerta Inferior -->
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-hazard-500/10 rounded-full blur-[140px]"></div>
+        <!-- Círculos de Radar Central -->
+        <div class="absolute top-28 left-1/2 -translate-x-1/2 w-[540px] h-[540px] sm:w-[760px] sm:h-[760px] rounded-full border border-toxic-500/10 flex items-center justify-center opacity-50">
+            <div class="w-[70%] h-[70%] rounded-full border border-dashed border-toxic-500/15"></div>
+            <div class="absolute w-1/2 h-0.5 bg-gradient-to-r from-toxic-500/30 to-transparent origin-left left-1/2 animate-radar-spin"></div>
+        </div>
+    </div>
+
+    <!-- Faixa Superior de Alerta Biohazard -->
+    <div class="relative z-20 hazard-stripe border-b border-hazard-500/30 py-1.5 px-4 text-center">
+        <p class="font-hud font-bold text-[11px] sm:text-xs uppercase tracking-[0.2em] text-hazard-400 flex items-center justify-center gap-2">
+            <!-- Ícone Biohazard SVG -->
+            <svg class="w-3.5 h-3.5 text-hazard-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="2.5"></circle>
+                <path d="M12 2a7 7 0 0 1 6.06 10.5M12 2a7 7 0 0 0-6.06 10.5M3.34 17a7 7 0 0 0 12.12 0M20.66 17a7 7 0 0 1-12.12 0"></path>
+            </svg>
+            <span>PROTOCOLO DE CONTENÇÃO ATIVO • FREQUÊNCIA SEGURA DA ALIANÇA</span>
+        </p>
+    </div>
+
+    <!-- Header / Barra Tática -->
+    <header class="relative z-20 border-b border-zinc-800/90 bg-bunker-950/85 backdrop-blur-md sticky top-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brasão / Identidade -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-bunker-800 border border-toxic-500/50 flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.2)]">
+                    <!-- Escudo da Aliança SVG -->
+                    <svg class="w-6 h-6 text-toxic-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M12 8v4"></path>
+                        <path d="M12 16h.01"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="header-tag" class="px-1.5 py-0.5 text-xs font-hud font-bold bg-toxic-500/20 text-toxic-400 border border-toxic-500/40 rounded">[MS19]</span>
+                        <span id="header-name" class="font-tactical font-bold text-lg sm:text-xl text-white tracking-wider uppercase">MARQUES</span>
+                    </div>
+                    <p class="text-[11px] font-hud uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-toxic-500 animate-pulse"></span>
+                        <span>Reino 450 • Plague: Last Asylum</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Coordenadas / Status -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-bunker-900 border border-zinc-800 text-xs font-hud uppercase tracking-wider text-zinc-300">
+                    <!-- Ícone Coordenadas SVG -->
+                    <svg class="w-4 h-4 text-hazard-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line>
+                    </svg>
+                    <span>SETOR: <strong class="text-white">R-450</strong></span>
+                </div>
+                <a href="#diretrizes" class="text-xs sm:text-sm font-hud font-bold uppercase tracking-wider text-zinc-300 hover:text-toxic-400 transition-colors px-2 py-1">
+                    Diretrizes
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="relative z-10 flex-grow">
+
+        <!-- HERO SECTION (Destaque Principal) -->
+        <section class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                
+                <!-- Badge Superior Obrigatório -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-bunker-850 border border-hazard-500/40 shadow-[0_0_20px_rgba(245,158,11,0.12)] mb-6">
+                    <svg class="w-4 h-4 text-hazard-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="2.5"></circle>
+                        <path d="M12 2a7 7 0 0 1 6.06 10.5M12 2a7 7 0 0 0-6.06 10.5M3.34 17a7 7 0 0 0 12.12 0M20.66 17a7 7 0 0 1-12.12 0"></path>
+                    </svg>
+                    <span class="font-hud font-bold text-xs sm:text-sm uppercase tracking-[0.18em] text-hazard-400">
+                        REINO 450 • PLAGUE: LAST ASYLUM
+                    </span>
+                </div>
+
+                <!-- Título Principal Imponente -->
+                <h1 class="font-tactical font-bold text-4xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wider leading-none mb-4 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                    ALIANÇA <span id="hero-name" class="text-transparent bg-clip-text bg-gradient-to-r from-toxic-400 via-emerald-300 to-toxic-500">MARQUES</span>
+                </h1>
+
+                <!-- Subtítulo / Tag Tática -->
+                <div class="inline-block px-4 py-1 rounded bg-toxic-500/10 border border-toxic-500/30 mb-7">
+                    <p class="font-hud font-bold text-sm sm:text-lg uppercase tracking-[0.22em] text-toxic-400">
+                        <span id="hero-tag">[MS19]</span> • COMANDO CENTRAL DE SOBREVIVÊNCIA
+                    </p>
+                </div>
+
+                <!-- Chamada Clara para Recrutamento e Integração -->
+                <p id="hero-desc" class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-zinc-300 leading-relaxed mb-10">Entre no nosso QG oficial no WhatsApp para coordenar ataques, defesas de colmeia, eventos do Reino 450 e estratégias de evolução.</p>
+
+                <!-- Bloco de Ação (CTA Principal Pulsante + Copiar Link) -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto">
+                    <!-- Botão Principal WhatsApp -->
+                    <a id="cta-whatsapp-btn" href="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-3 px-7 py-4 sm:py-5 rounded-xl bg-toxic-500 hover:bg-toxic-400 text-bunker-950 font-tactical font-bold text-base sm:text-lg uppercase tracking-wider animate-pulse-glow transition-all duration-200 transform hover:-translate-y-0.5">
+                        <!-- Ícone WhatsApp SVG -->
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"></path>
+                        </svg>
+                        <span>ENTRAR NO GRUPO DO WHATSAPP</span>
+                    </a>
+
+                    <!-- Botão Secundário: Copiar Link do Convite -->
+                    <button id="copy-invite-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 sm:py-5 rounded-xl bg-bunker-850 hover:bg-bunker-800 text-zinc-200 hover:text-white border border-zinc-700 hover:border-toxic-500/60 font-hud font-bold text-base uppercase tracking-wider transition-all duration-200">
+                        <svg id="copy-icon" class="w-5 h-5 text-toxic-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span id="copy-btn-text">Copiar Link do Convite</span>
+                    </button>
+                </div>
+
+                <!-- Status de Rádio / Telemetria -->
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs font-hud uppercase tracking-widest text-zinc-400">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-toxic-500"></span> Canal Criptografado
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-hazard-500"></span> Alertas de Colmeia 24h
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-toxic-500"></span> Exclusivo Membros MARQUES
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE DIRETRIZES / O QUE VOCÊ ENCONTRA NO QG (3 Cards Táticos) -->
+        <section id="diretrizes" class="py-14 sm:py-20 px-4 sm:px-6 bg-bunker-900/80 border-y border-zinc-800/90">
+            <div class="max-w-6xl mx-auto">
+                
+                <!-- Cabeçalho da Seção -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 border-b border-zinc-800 pb-6">
+                    <div>
+                        <div class="flex items-center gap-2 text-toxic-400 font-hud font-bold text-xs uppercase tracking-[0.22em] mb-1">
+                            <!-- Ícone Rádio SVG -->
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+                            </svg>
+                            <span>BRIEFING OPERACIONAL • QG OFICIAL</span>
+                        </div>
+                        <h2 class="font-tactical font-bold text-2xl sm:text-4xl text-white uppercase tracking-wide">
+                            O que você encontra no QG
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm font-hud uppercase tracking-widest text-zinc-400">
+                        DIRETRIZES TÁTICAS • REINO 450
+                    </p>
+                </div>
+
+                <!-- Grid com os 3 Cards Táticos -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Card 1: Coordenação de Rallies e Guerras -->
+                    <article class="hud-corner bg-bunker-850 border border-zinc-800 hover:border-toxic-500/50 rounded-xl p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-lg bg-toxic-500/10 border border-toxic-500/30 flex items-center justify-center text-toxic-400 group-hover:bg-toxic-500 group-hover:text-bunker-950 transition-colors">
+                                    <!-- Ícone Mira / Ataque Coordenado SVG -->
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line>
+                                    </svg>
+                                </div>
+                                <span class="font-hud font-bold text-xs text-zinc-500 tracking-widest">MOD // 01</span>
+                            </div>
+                            <h3 class="font-tactical font-bold text-xl text-white uppercase tracking-wide mb-3">
+                                Coordenação de Rallies e Guerras
+                            </h3>
+                            <p id="card1-desc" class="text-zinc-400 text-sm leading-relaxed">
+                                Alertas em tempo real para ataques conjuntos, defesa de território e eventos do Reino 450. Nunca fique de fora de um rally decisivo.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-toxic-400">
+                            <span class="w-1.5 h-1.5 bg-toxic-400 rounded-full"></span>
+                            <span>Resposta Rápida em Combate</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Dicas e Evolução Rápida -->
+                    <article class="hud-corner bg-bunker-850 border border-zinc-800 hover:border-hazard-500/50 rounded-xl p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-lg bg-hazard-500/10 border border-hazard-500/30 flex items-center justify-center text-hazard-400 group-hover:bg-hazard-500 group-hover:text-bunker-950 transition-colors">
+                                    <!-- Ícone Biohazard / Evolução SVG -->
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-hud font-bold text-xs text-zinc-500 tracking-widest">MOD // 02</span>
+                            </div>
+                            <h3 class="font-tactical font-bold text-xl text-white uppercase tracking-wide mb-3">
+                                Dicas e Evolução Rápida
+                            </h3>
+                            <p id="card2-desc" class="text-zinc-400 text-sm leading-relaxed">
+                                Guias de heróis, tropas, pesquisa e otimização de recursos no Plague: Last Asylum. Maximize seu poder de combate com ajuda dos veteranos.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-hazard-400">
+                            <span class="w-1.5 h-1.5 bg-hazard-400 rounded-full"></span>
+                            <span>Inteligência &amp; Estratégia</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Regras de Convivência e Respeito -->
+                    <article class="hud-corner bg-bunker-850 border border-zinc-800 hover:border-toxic-500/50 rounded-xl p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-lg bg-toxic-500/10 border border-toxic-500/30 flex items-center justify-center text-toxic-400 group-hover:bg-toxic-500 group-hover:text-bunker-950 transition-colors">
+                                    <!-- Ícone Escudo / Disciplina SVG -->
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <path d="m9 12 2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-hud font-bold text-xs text-zinc-500 tracking-widest">MOD // 03</span>
+                            </div>
+                            <h3 class="font-tactical font-bold text-xl text-white uppercase tracking-wide mb-3">
+                                Regras de Convivência e Respeito
+                            </h3>
+                            <p id="card3-desc" class="text-zinc-400 text-sm leading-relaxed">Comunicação ativa, foco no crescimento coletivo e zero toxicidade entre aliados. Ao entrar no grupo, identifique-se com seu Nick do jogo.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-xs font-hud uppercase tracking-wider text-toxic-400">
+                            <span class="w-1.5 h-1.5 bg-toxic-400 rounded-full"></span>
+                            <span>Disciplina &amp; Irmandade</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé Tático -->
+    <footer class="relative z-10 bg-bunker-950 border-t border-zinc-800/90 py-8 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="font-hud font-bold text-sm uppercase tracking-wider text-zinc-300">
+                    ALIANÇA <span id="footer-name" class="text-toxic-400">MARQUES</span> <span id="footer-tag" class="text-zinc-500">[MS19]</span> • REINO 450
+                </p>
+                <p class="text-xs text-zinc-500 mt-0.5">
+                    Plague: Last Asylum • Portal Oficial de Recrutamento e Comunicação
+                </p>
+            </div>
+
+            <!-- Botão Discreto para o Líder Configurar e Exportar HTML -->
+            <button id="open-config-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-bunker-900 hover:bg-bunker-800 text-zinc-400 hover:text-toxic-400 border border-zinc-800 hover:border-toxic-500/40 text-xs font-hud font-bold uppercase tracking-wider transition-all">
+                <!-- Ícone Engrenagem SVG -->
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Configurar Link / Exportar HTML</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- PAINEL DE CONFIGURAÇÃO RÁPIDA DO LÍDER (MODAL) -->
+    <div id="config-modal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/85 backdrop-blur-sm hidden">
+        <div class="w-full max-w-xl rounded-2xl bg-bunker-900 border border-toxic-500/40 shadow-[0_0_50px_rgba(0,0,0,0.9)] overflow-hidden">
+            
+            <!-- Topo do Modal -->
+            <div class="px-6 py-4 bg-bunker-850 border-b border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-toxic-500 animate-pulse"></span>
+                    <h3 class="font-tactical font-bold text-lg text-white uppercase tracking-wider">
+                        Terminal do Líder • Configurar &amp; Exportar
+                    </h3>
+                </div>
+                <button id="close-config-btn" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-lg hover:bg-zinc-800 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Corpo do Formulário -->
+            <div class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <div class="p-3.5 rounded-xl bg-toxic-500/10 border border-toxic-500/30 text-xs text-toxic-300 leading-relaxed">
+                    <strong>Instruções do Comando:</strong> Cole o link oficial do grupo do WhatsApp abaixo, ajuste a Tag ou textos se desejar e clique em <strong>"Baixar index.html Pronto"</strong> para gerar seu arquivo final já configurado para hospedagem gratuita.
+                </div>
+
+                <!-- Link do WhatsApp -->
+                <div>
+                    <label for="cfg-whatsapp" class="block font-hud font-bold text-xs uppercase tracking-wider text-zinc-300 mb-1.5">
+                        Link Real do Grupo do WhatsApp *
+                    </label>
+                    <input type="url" id="cfg-whatsapp" value="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" placeholder="https://chat.whatsapp.com/..." class="w-full px-3.5 py-2.5 rounded-lg bg-bunker-950 border border-zinc-700 focus:border-toxic-500 text-white text-sm outline-none transition-colors">
+                </div>
+
+                <!-- Tag e Nome -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="cfg-tag" class="block font-hud font-bold text-xs uppercase tracking-wider text-zinc-300 mb-1.5">
+                            Tag da Aliança
+                        </label>
+                        <input type="text" id="cfg-tag" value="[MS19]" placeholder="[MRQ]" class="w-full px-3.5 py-2.5 rounded-lg bg-bunker-950 border border-zinc-700 focus:border-toxic-500 text-white text-sm outline-none transition-colors">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="cfg-name" class="block font-hud font-bold text-xs uppercase tracking-wider text-zinc-300 mb-1.5">
+                            Nome da Aliança
+                        </label>
+                        <input type="text" id="cfg-name" value="MARQUES" placeholder="MARQUES" class="w-full px-3.5 py-2.5 rounded-lg bg-bunker-950 border border-zinc-700 focus:border-toxic-500 text-white text-sm outline-none transition-colors">
+                    </div>
+                </div>
+
+                <!-- Chamada Principal -->
+                <div>
+                    <label for="cfg-desc" class="block font-hud font-bold text-xs uppercase tracking-wider text-zinc-300 mb-1.5">
+                        Chamada de Recrutamento (Hero)
+                    </label>
+                    <textarea id="cfg-desc" rows="2" class="w-full px-3.5 py-2.5 rounded-lg bg-bunker-950 border border-zinc-700 focus:border-toxic-500 text-white text-sm outline-none transition-colors">Entre no nosso QG oficial no WhatsApp para coordenar ataques, defesas de colmeia, eventos do Reino 450 e estratégias de evolução.</textarea>
+                </div>
+
+                <!-- Regra / Convivência (Card 3) -->
+                <div>
+                    <label for="cfg-rule" class="block font-hud font-bold text-xs uppercase tracking-wider text-zinc-300 mb-1.5">
+                        Diretriz de Regras e Convivência
+                    </label>
+                    <textarea id="cfg-rule" rows="2" class="w-full px-3.5 py-2.5 rounded-lg bg-bunker-950 border border-zinc-700 focus:border-toxic-500 text-white text-sm outline-none transition-colors">Comunicação ativa, foco no crescimento coletivo e zero toxicidade entre aliados. Ao entrar no grupo, identifique-se com seu Nick do jogo.</textarea>
+                </div>
+
+                <!-- Botões de Ação do Modal -->
+                <div class="pt-3 border-t border-zinc-800 flex flex-col sm:flex-row gap-3">
+                    <a id="cfg-test-link" href="https://chat.whatsapp.com/Lpn0KtEsc18EVfRUE6r6eH" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-bunker-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-600 font-hud font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors">
+                        <span>Testar Link Agora</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+
+                    <button id="download-html-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-toxic-500 hover:bg-toxic-400 text-bunker-950 font-tactical font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-toxic-500/20 transition-all">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Baixar index.html Pronto</span>
+                    </button>
+                </div>
+
+                <!-- Mensagem de Feedback no Modal -->
+                <div id="modal-status-msg" class="hidden p-3 rounded-lg bg-toxic-500/20 border border-toxic-500/40 text-toxic-300 text-xs font-medium text-center">
+                    Arquivo <strong>index.html</strong> gerado e baixado com o seu link embutido!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Controle, Cópia Segura e Exportação do HTML -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referências de UI
+            const modal = document.getElementById('config-modal');
+            const openBtn = document.getElementById('open-config-btn');
+            const closeBtn = document.getElementById('close-config-btn');
+            const downloadBtn = document.getElementById('download-html-btn');
+            const statusMsg = document.getElementById('modal-status-msg');
+
+            // Botões principais da página
+            const ctaWhatsappBtn = document.getElementById('cta-whatsapp-btn');
+            const copyInviteBtn = document.getElementById('copy-invite-btn');
+            const copyBtnText = document.getElementById('copy-btn-text');
+
+            // Campos do formulário de configuração
+            const cfgWhatsapp = document.getElementById('cfg-whatsapp');
+            const cfgTag = document.getElementById('cfg-tag');
+            const cfgName = document.getElementById('cfg-name');
+            const cfgDesc = document.getElementById('cfg-desc');
+            const cfgRule = document.getElementById('cfg-rule');
+            const cfgTestLink = document.getElementById('cfg-test-link');
+
+            // Elementos exibidos na página
+            const headerTag = document.getElementById('header-tag');
+            const headerName = document.getElementById('header-name');
+            const heroTag = document.getElementById('hero-tag');
+            const heroName = document.getElementById('hero-name');
+            const heroDesc = document.getElementById('hero-desc');
+            const card3Desc = document.getElementById('card3-desc');
+            const footerName = document.getElementById('footer-name');
+            const footerTag = document.getElementById('footer-tag');
+
+            // Sincroniza os valores do painel com a página em tempo real
+            const syncPageData = () => {
+                const link = cfgWhatsapp.value.trim() || 'https://chat.whatsapp.com/SEU_CONVITE_AQUI';
+                const tag = cfgTag.value.trim() || '[MRQ]';
+                const name = cfgName.value.trim() || 'MARQUES';
+                const desc = cfgDesc.value.trim();
+                const rule = cfgRule.value.trim();
+
+                // Atualiza links
+                ctaWhatsappBtn.href = link;
+                cfgTestLink.href = link;
+
+                // Atualiza textos e tags
+                headerTag.textContent = tag;
+                heroTag.textContent = tag;
+                footerTag.textContent = tag;
+
+                headerName.textContent = name;
+                heroName.textContent = name;
+                footerName.textContent = name;
+
+                if (desc) heroDesc.textContent = desc;
+                if (rule) card3Desc.textContent = rule;
+
+                document.title = `ALIANÇA ${name} ${tag} • Reino 450 | Plague: Last Asylum`;
+
+                // Salva localmente para conveniência durante a edição
+                try {
+                    localStorage.setItem('mrq_r450_config', JSON.stringify({ link, tag, name, desc, rule }));
+                } catch (e) {}
+            };
+
+            // Carrega configuração prévia do navegador, se existir
+            try {
+                const saved = JSON.parse(localStorage.getItem('mrq_r450_config'));
+                if (saved) {
+                    if (saved.link) cfgWhatsapp.value = saved.link;
+                    if (saved.tag) cfgTag.value = saved.tag;
+                    if (saved.name) cfgName.value = saved.name;
+                    if (saved.desc) cfgDesc.value = saved.desc;
+                    if (saved.rule) cfgRule.value = saved.rule;
+                    syncPageData();
+                }
+            } catch (e) {}
+
+            // Eventos de digitação no painel
+            [cfgWhatsapp, cfgTag, cfgName, cfgDesc, cfgRule].forEach(input => {
+                input.addEventListener('input', syncPageData);
+            });
+
+            // Abrir / Fechar Modal
+            openBtn.addEventListener('click', () => {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                statusMsg.classList.add('hidden');
+            };
+
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            // Botão Secundário: Copiar Link do Convite com fallback compatível com iframes
+            copyInviteBtn.addEventListener('click', () => {
+                const linkToCopy = ctaWhatsappBtn.href;
+                const tempInput = document.createElement('textarea');
+                tempInput.value = linkToCopy;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+
+                try {
+                    document.execCommand('copy');
+                    const originalText = copyBtnText.textContent;
+                    copyBtnText.textContent = 'Link copiado!';
+                    copyInviteBtn.classList.add('border-toxic-500', 'text-toxic-400');
+
+                    setTimeout(() => {
+                        copyBtnText.textContent = originalText;
+                        copyInviteBtn.classList.remove('border-toxic-500', 'text-toxic-400');
+                    }, 2500);
+                } catch (err) {
+                    copyBtnText.textContent = 'Erro ao copiar';
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            });
+
+            // Gerar e Baixar o arquivo index.html final com os dados embutidos
+            downloadBtn.addEventListener('click', () => {
+                syncPageData();
+
+                // Clona o documento atual para limpar estados temporários antes de exportar
+                const docClone = document.documentElement.cloneNode(true);
+                
+                // Garante que o modal esteja fechado no arquivo exportado
+                const exportedModal = docClone.querySelector('#config-modal');
+                if (exportedModal) {
+                    exportedModal.classList.add('hidden');
+                    exportedModal.classList.remove('flex');
+                }
+
+                // Atualiza os atributos 'value' e conteúdos de textarea no HTML estático exportado
+                const expWhatsapp = docClone.querySelector('#cfg-whatsapp');
+                const expTag = docClone.querySelector('#cfg-tag');
+                const expName = docClone.querySelector('#cfg-name');
+                const expDesc = docClone.querySelector('#cfg-desc');
+                const expRule = docClone.querySelector('#cfg-rule');
+
+                if (expWhatsapp) expWhatsapp.setAttribute('value', cfgWhatsapp.value.trim());
+                if (expTag) expTag.setAttribute('value', cfgTag.value.trim());
+                if (expName) expName.setAttribute('value', cfgName.value.trim());
+                if (expDesc) expDesc.textContent = cfgDesc.value.trim();
+                if (expRule) expRule.textContent = cfgRule.value.trim();
+
+                const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+
+                const downloadLink = document.createElement('a');
+                downloadLink.href = url;
+                downloadLink.download = 'index.html';
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+                URL.revokeObjectURL(url);
+
+                statusMsg.classList.remove('hidden');
+            });
+        });
+    </script>
+
+</body></html>
